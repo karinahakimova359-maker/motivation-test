@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест мотивации | на менеджмент </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans+SC:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans+SC:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&family=Comforter&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+           font-family: "Alegreya Sans SC", sans-serif;
+           font-weight: 500;
+            background: linear-gradient(135deg, #060606 0%, #696969 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Заголовок */
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: rgb(206, 202, 167);
+            margin-bottom: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.659);
+        }
+
+        .header p {
+            color: rgba(133, 132, 125, 0.9);
+            font-size: 0.97rem;
+        }
+
+        /* Карточка теста */
+        .test-card {
+            background: rgb(133, 126, 117);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        /* Прогресс-бар */
+        .progress-bar {
+            background: #3f3c3c;
+             border: 1.7px solid #1e1e1e;
+            border-radius: 10px;
+            height: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #004230, #016d54);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        /* Вопрос */
+        .question-text {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #373737;
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+
+        /* Варианты ответов */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            background: linear-gradient(135deg, #013c2c, #01624b);
+            border: 2px solid #1e1e1e;
+            border-radius: 12px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option:hover {
+            background: #016d54;
+            border-color: #cbc0b0;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, #3d3a2cd2, #ad9055c8);
+            border-color: #c1b492;
+        }
+
+        .option-letter {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #a39c8d;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgb(32, 30, 30);
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 1rem;
+            color: #afa296;
+        }
+
+        /* Навигация */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .btn-prev {
+            background: #bdb5ad;
+            color: #322b2b;
+        }
+
+        .btn-prev:hover:not(:disabled) {
+            background: #d4d8db;
+            transform: translateY(-2px);
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #13412c, #2f6a55);
+            border: 2px solid #1e1e1e;
+            color: rgb(198, 185, 171);
+        }
+
+        .btn-next:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(49, 122, 106, 0.534);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Результат */
+        .result-card {
+            background: rgb(133, 126, 117);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .result-card h2 {
+            color: #322b2b;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .result-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #322b2b;
+            margin: 20px 0;
+        }
+
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: rgb(206, 202, 167);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.659);
+            margin: 20px 0;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #13412c, #2f6a55);
+           border: 2px solid #1e1e1e;
+            color: rgb(198, 185, 171);
+            margin-top: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Нумерация вопросов */
+        .question-counter {
+            color: #a7a39e;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .test-card {
+                padding: 20px;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Тест на мотивацию</h1>
+            <p>Узнай, что движет тобой к успеху</p>
+        </div>
+
+        <!-- Основная карточка с вопросами -->
+        <div id="testArea">
+            <div class="test-card">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="question-counter" id="questionCounter">Вопрос 1 из 10</div>
+                <div class="question-text" id="questionText"></div>
+                <div class="options" id="optionsContainer"></div>
+                <div class="navigation">
+                    <button class="btn-prev" id="prevBtn" disabled>◀ Назад</button>
+                    <button class="btn-next" id="nextBtn">Далее ▶</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка с результатом (изначально скрыта) -->
+        <div id="resultArea" class="hidden">
+            <div class="result-card">
+                <h2> Ваш результат</h2>
+                <div class="score" id="scoreValue"></div>
+                <div class="result-text" id="resultText"></div>
+                <button class="restart-btn" id="restartBtn">Пройти заново</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Вопросы для теста
+        const questions = [
+            {
+                text: "Как часто вы ставите перед собой амбициозные цели?",
+                options: [
+                    "Почти никогда, предпочитаю стабильность",
+                    "Изредка, когда есть настроение",
+                    "Регулярно, мне нравится достигать нового",
+                    "Постоянно, без цели не могу жить"
+                ],
+                scores: [1, 2, 3, 4]
+            },
+            {
+                text: "Что для вас важнее в работе?",
+                options: [
+                    "Стабильная зарплата",
+                    "Дружный коллектив",
+                    "Возможность развиваться",
+                    "Свобода и самостоятельность"
+                ],
+                scores: [1, 2, 3, 4]
+            },
+            {
+                text: "Как вы реагируете на неудачи?",
+                options: [
+                    "Сильно расстраиваюсь и опускаю руки",
+                    "Немного грущу, но быстро забываю",
+                    "Анализирую ошибки и двигаюсь дальше",
+                    "Неудачи меня только подстегивают"
+                ],
+                scores: [1, 2, 3, 4]
+            },
+            {
+                text: "Вы предпочитаете работать в одиночку или в команде?",
+                options: [
+                    "Только в команде, одному скучно",
+                    "Скорее в команде, но могу и один",
+                    "Скорее один, но могу в команде",
+                    "Только один, команда отвлекает"
+                ],
+                scores: [3, 3, 2, 1]
+            },
+            {
+                text: "Как часто вы берете на себя инициативу?",
+                options: [
+                    "Никогда, жду указаний",
+                    "Редко, боюсь ошибиться",
+                    "Часто, люблю предлагать идеи",
+                    "Всегда, беру ответственность на себя"
+                ],
+                scores: [1, 2, 3, 4]
+            },
+            {
+                text: "Что мотивирует вас больше всего?",
+                options: [
+                    "Деньги и материальные блага",
+                    "Признание и уважение окружающих",
+                    "Самореализация и развитие",
+                    "Интересная задача и процесс"
+                ],
+                scores: [2, 3, 4, 3]
+            },
+            {
+                text: "Как вы относитесь к критике?",
+                options: [
+                    "Болезненно, обижаюсь",
+                    "Раздражаюсь, но слушаю",
+                    "Спокойно, если конструктивно",
+                    "Благодарю и прошу больше критиковать"
+                ],
+                scores: [1, 2, 3, 4]
+            },
+            {
+                text: "Ваш идеальный рабочий график:",
+                options: [
+                    "Строгий с 9 до 18",
+                    "Гибкий, но с контролем",
+                    "Свободный, сам планирую",
+                    "Работаю, пока не сделаю"
+                ],
+                scores: [1, 2, 3, 4]
+            },
+            {
+                text: "Что вы делаете в свободное время?",
+                options: [
+                    "Отдыхаю, ничего не делаю",
+                    "Смотрю сериалы/игры",
+                    "Учусь новому или хобби",
+                    "Работаю над своими проектами"
+                ],
+                scores: [1, 2, 3, 4]
+            },
+            {
+                text: "Как вы считаете, успех — это:",
+                options: [
+                    "Удача и везение",
+                    "Связи и знакомства",
+                    "Трудолюбие и упорство",
+                    "Умение видеть возможности"
+                ],
+                scores: [1, 2, 3, 4]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+
+        // DOM элементы
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressFill = document.getElementById('progressFill');
+        const questionCounter = document.getElementById('questionCounter');
+        const testArea = document.getElementById('testArea');
+        const resultArea = document.getElementById('resultArea');
+        const restartBtn = document.getElementById('restartBtn');
+        const scoreValue = document.getElementById('scoreValue');
+        const resultText = document.getElementById('resultText');
+
+        // Функция обновления прогресс-бара
+        function updateProgress() {
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            const progress = (answeredCount / questions.length) * 100;
+            progressFill.style.width = `${progress}%`;
+        }
+
+        // Функция отображения текущего вопроса
+        function renderQuestion() {
+            const question = questions[currentQuestion];
+            questionText.textContent = question.text;
+            questionCounter.textContent = `Вопрос ${currentQuestion + 1} из ${questions.length}`;
+            
+            // Генерируем варианты ответов
+            optionsContainer.innerHTML = '';
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionDiv.classList.add('selected');
+                }
+                
+                const letter = String.fromCharCode(65 + index); // A, B, C, D
+                
+                optionDiv.innerHTML = `
+                    <div class="option-letter">${letter}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                
+                optionDiv.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Обновляем состояние кнопок
+            prevBtn.disabled = currentQuestion === 0;
+            updateProgress();
+        }
+        
+        // Функция выбора ответа
+        function selectAnswer(answerIndex) {
+            userAnswers[currentQuestion] = answerIndex;
+            renderQuestion(); // Перерисовываем, чтобы подсветить выбранный вариант
+        }
+        
+        // Функция подсчета результата
+        function calculateResult() {
+            let totalScore = 0;
+            for (let i = 0; i < questions.length; i++) {
+                const answerIndex = userAnswers[i];
+                if (answerIndex !== null) {
+                    totalScore += questions[i].scores[answerIndex];
+                }
+            }
+            
+            const maxScore = questions.length * 4;
+            const percentage = (totalScore / maxScore) * 100;
+            
+            let interpretation = '';
+            let emoji = '';
+            
+            if (percentage <= 30) {
+                emoji = '';
+                interpretation = 'У вас низкий уровень мотивации. Возможно, вы находитесь в поиске своего пути или испытываете выгорание. Попробуйте найти то, что действительно вас зажигает, и ставьте небольшие достижимые цели.';
+            } else if (percentage <= 55) {
+                emoji = '';
+                interpretation = 'У вас средний уровень мотивации. Вы можете достигать целей, но иногда не хватает драйва. Поставьте перед собой более вдохновляющие цели и найдите единомышленников!';
+            } else if (percentage <= 80) {
+                emoji = '';
+                interpretation = 'У вас высокий уровень мотивации! Вы знаете, чего хотите, и активно движетесь к целям. Главное — не выгореть и сохранять баланс между работой и отдыхом.';
+            } else {
+                emoji = '';
+                interpretation = 'У вас исключительный уровень мотивации! Вы настоящий двигатель прогресса. Ваша энергичность заражает окружающих. Продолжайте в том же духе, но не забывайте заботиться о себе.';
+            }
+            
+            scoreValue.textContent = `${Math.round(percentage)}% ${emoji}`;
+            resultText.innerHTML = `<strong>Общий балл: ${totalScore} из ${maxScore}</strong><br><br>${interpretation}`;
+        }
+        
+        // Функция показа результата
+        function showResult() {
+            calculateResult();
+            testArea.classList.add('hidden');
+            resultArea.classList.remove('hidden');
+        }
+        
+        // Функция рестарта теста
+        function restartTest() {
+            userAnswers = new Array(questions.length).fill(null);
+            currentQuestion = 0;
+            testArea.classList.remove('hidden');
+            resultArea.classList.add('hidden');
+            renderQuestion();
+        }
+        
+        // Обработчики навигации
+        prevBtn.onclick = () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        };
+        
+        nextBtn.onclick = () => {
+            if (userAnswers[currentQuestion] !== null) {
+                if (currentQuestion < questions.length - 1) {
+                    currentQuestion++;
+                    renderQuestion();
+                } else {
+                    // Последний вопрос, показываем результат
+                    showResult();
+                }
+            } else {
+                alert('Пожалуйста, выберите вариант ответа');
+            }
+        };
+        
+        restartBtn.onclick = restartTest;
+        
+        // Инициализация
+        renderQuestion();
+    </script>
+</body>
+</html>
